@@ -1,0 +1,266 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-bsg-navy: #0b1d33;
+  --color-bsg-navy-secondary: #102b49;
+  --color-bsg-gold: #c9a45c;
+  --color-bsg-gold-light: #e5c987;
+  --color-bsg-white: #ffffff;
+  --color-bsg-paper: #f5f7fa;
+  --color-bsg-ink: #263445;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  /* Optical compensation for light text on deep navy dark surfaces */
+  .dark body {
+    letter-spacing: 0.01em;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Subtle architectural coordinate grids strictly in Navy & Champagne Gold */
+.bg-arch-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(201, 164, 92, 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 164, 92, 0.075) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.bg-arch-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(11, 29, 51, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 29, 51, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Restrained warm champagne-gold radial ambient light */
+.bg-gold-ambient {
+  background: radial-gradient(
+    65% 55% at 50% 0%,
+    rgba(201, 164, 92, 0.14) 0%,
+    rgba(229, 201, 135, 0.07) 45%,
+    transparent 100%
+  );
+}
+
+.bg-gold-ambient-light {
+  background: radial-gradient(
+    68% 58% at 50% 0%,
+    rgba(229, 201, 135, 0.24) 0%,
+    rgba(201, 164, 92, 0.08) 46%,
+    transparent 100%
+  );
+}
+
+/* Smooth GPU-only futuristic motion keyframes */
+@keyframes orbit-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes ambient-breathe {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbit-slow 64s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbit-reverse 48s linear infinite;
+}
+
+.animate-ambient-breathe {
+  animation: ambient-breathe 9s ease-in-out infinite;
+}
+
+/* Interactive specular shimmer on gold buttons */
+.btn-gold-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.btn-gold-shimmer:hover::after {
+  animation: shimmer-sweep 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Global service map animated radar rings & flowing gold corridors */
+@keyframes map-radar-ring {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes corridor-dash {
+  from {
+    stroke-dashoffset: 64;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-map-radar {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: map-radar-ring 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-corridor-dash {
+  stroke-dasharray: 5 11;
+  animation: corridor-dash 2.2s linear infinite;
+}
+
+.animate-marquee {
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Cursor-reactive champagne-gold ambient spotlight for interactive cards (GPU opacity only) */
+.bsg-spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.bsg-spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(201, 164, 92, 0.14),
+    rgba(229, 201, 135, 0.05) 42%,
+    transparent 72%
+  );
+  z-index: 1;
+}
+
+.dark .bsg-spotlight-card::before {
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(229, 201, 135, 0.16),
+    rgba(201, 164, 92, 0.05) 44%,
+    transparent 74%
+  );
+}
+
+.bsg-spotlight-card:hover::before {
+  opacity: 1;
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .bsg-spotlight-card::before {
+    display: none;
+  }
+}
+
+
+
