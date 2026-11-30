@@ -1,0 +1,6 @@
+{
+  "name": "BSG BizSetupGlobal",
+  "description": "BizSetupGlobal (BSG), Chartered Accountants — business setup across 18 global jurisdictions, company incorporation, state-level regulatory transparency, tax, audit, and compliance advisory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
